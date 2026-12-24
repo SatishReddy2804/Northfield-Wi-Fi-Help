@@ -11,6 +11,7 @@ import {
   type CoreStressTestId,
   type StressTestEvaluation,
 } from '../lib/stressTestRunner';
+import { apiUrl } from '../lib/apiConfig';
 import { PolicyViewer } from './PolicyViewer';
 
 interface ReferenceSidebarProps {
@@ -59,7 +60,7 @@ export function ReferenceSidebar({
     }));
 
     try {
-      const response = await fetch('/api/ask', {
+      const response = await fetch(apiUrl('/api/ask'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question }),

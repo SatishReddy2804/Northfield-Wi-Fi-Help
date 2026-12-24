@@ -16,6 +16,7 @@ import {
   validateQuestionInput,
   type StructuredAnswer,
 } from './lib/responseParser';
+import { apiUrl } from './lib/apiConfig';
 import { AnswerPanel, type AnswerState } from './components/AnswerPanel';
 import { PolicySheet } from './components/PolicySheet';
 import { HelpDeskSheet } from './components/HelpDeskSheet';
@@ -96,7 +97,7 @@ export default function App() {
       setAnswerState({ kind: 'loading' });
 
       try {
-        const response = await fetch('/api/ask', {
+        const response = await fetch(apiUrl('/api/ask'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question: validation.value }),
