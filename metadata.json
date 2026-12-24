@@ -1,0 +1,6 @@
+{
+  "name": "Northfield Wi-Fi Help",
+  "description": "Policy-grounded Wi-Fi support assistant for Northfield College (fictional demo) with clause citations, honest gap handling, and accessible help desk escalation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
