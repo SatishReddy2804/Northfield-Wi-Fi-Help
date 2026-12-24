@@ -5,6 +5,9 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_API_BASE_URL = "https://northfield-wi-fi-help.onrender.com"
+  # VITE_API_BASE_URL is a public URL that Vite inlines into the browser bundle, so
+  # secrets scanning must not treat it as a secret. All other keys are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_BASE_URL"
 
 [[redirects]]
   from = "/*"
