@@ -7,8 +7,7 @@ import {
 } from '../lib/responseParser.ts';
 import { SlidingWindowRateLimiter } from './rateLimiter.ts';
 
-// Best-effort sliding-window rate limit: 10 questions per 60 seconds per client.
-// Note: in stateless serverless environments, limits apply per warm instance.
+// In-memory sliding-window rate limit: 10 questions per 60 seconds per client.
 const rateLimiter = new SlidingWindowRateLimiter(10, 60_000);
 
 const SYSTEM_INSTRUCTION = buildSystemPrompt();
@@ -82,9 +81,17 @@ function getErrorStatusCode(error: unknown): number {
   return 500;
 }
 
+const LOCAL_DEV_ORIGINS = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:5173',
+];
+
 export function parseAllowedOrigins(
   allowedOriginsEnv: string | undefined,
   appUrlEnv?: string | undefined,
+  isProduction: boolean = process.env.NODE_ENV === 'production',
 ): string[] {
   const origins = new Set<string>();
   const addOrigin = (candidate: string) => {
@@ -109,6 +116,11 @@ export function parseAllowedOrigins(
   }
   if (appUrlEnv) {
     addOrigin(appUrlEnv);
+  }
+  if (!isProduction) {
+    for (const devOrigin of LOCAL_DEV_ORIGINS) {
+      origins.add(devOrigin);
+    }
   }
   return Array.from(origins);
 }

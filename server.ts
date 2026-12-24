@@ -25,11 +25,12 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
 
-  // Strict CORS allowlist for split deployments (e.g., Vercel frontend -> Render backend).
+  // Strict CORS allowlist for Netlify frontend -> Render backend.
   app.use('/api', (req: Request, res: Response, next: NextFunction) => {
     const allowedOrigins = parseAllowedOrigins(
       process.env.ALLOWED_ORIGINS,
       process.env.APP_URL,
+      isProduction,
     );
     const corsOrigin = resolveCorsOrigin(req.headers.origin, allowedOrigins);
     if (corsOrigin) {

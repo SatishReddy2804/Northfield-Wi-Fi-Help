@@ -19,7 +19,10 @@ export function normalizeApiBaseUrl(raw: string | undefined | null): string {
 
 export function resolveApiUrl(path: string, baseUrl: string | undefined | null): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  const normalizedBase = normalizeApiBaseUrl(baseUrl);
+  let normalizedBase = normalizeApiBaseUrl(baseUrl);
+  if (normalizedPath.startsWith('/api/') && normalizedBase.endsWith('/api')) {
+    normalizedBase = normalizedBase.slice(0, -4);
+  }
   return `${normalizedBase}${normalizedPath}`;
 }
 
